@@ -1,38 +1,116 @@
-.App {
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f5eee8;
+  font-family: Arial;
+}
+
+.app {
+  padding: 30px;
+}
+
+header {
   text-align: center;
+  margin-bottom: 40px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+header h1 {
+  font-size: 52px;
+  color: orange;
+  text-shadow: 4px 4px teal;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.layout {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  gap: 40px;
+}
+
+.left-panel {
+  width: 360px;
+}
+
+.preview-wrapper {
+  width: 360px;
+  height: 420px;
+  background: #eee;
+  border: 14px solid teal;
+  border-radius: 30px;
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+}
+
+.preview-box {
+  width: 260px;
+  height: 260px;
+  position: relative;
+}
+
+.character-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.random-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #d95f14;
   color: white;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.right-panel {
+  flex: 1;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.category-section {
+  margin-bottom: 40px;
+}
+
+.category-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(70px, 1fr)
+  );
+  gap: 10px;
+  background: #ffd77d;
+  padding: 20px;
+  border-radius: 20px;
+  border: 6px solid orange;
+}
+
+.option-card {
+  width: 70px;
+  height: 70px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.option-card.active {
+  background: #c8b6c8;
+}
+
+.option-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
